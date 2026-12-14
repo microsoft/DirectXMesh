@@ -6,6 +6,14 @@ Releases available for download on [GitHub](https://github.com/microsoft/DirectX
 
 ## Release History
 
+### December 14, 2026
+* Harden Validate method
+* Migrated all solution files to .slx (VS 2022 or later)
+* Minor code review and pipeline updates
+* Add clang-format usage for all project source
+* CMake project updates
+* WaveFrontReader: per-vertex color and additional MTL settings supported
+
 ### May 7, 2026
 * *breaking change* Added **nVerts** parameter to `OptimizeFaces(LRU)Ex` functions to improve input bounds checking
 * Extra bounds checking for all functions that take indices via an array
