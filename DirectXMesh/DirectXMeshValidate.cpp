@@ -307,6 +307,15 @@ namespace
                 continue;
             }
 
+            if (i0 == index_t(-1) || i1 == index_t(-1) || i2 == index_t(-1))
+            {
+                // ignore unused faces (any index_t(-1)), matching ValidateIndices behavior
+                faceSeen[face * 3]     = true;
+                faceSeen[face * 3 + 1] = true;
+                faceSeen[face * 3 + 2] = true;
+                continue;
+            }
+
             for (uint32_t point = 0; point < 3; ++point)
             {
                 if (faceSeen[face * 3 + point])
@@ -329,7 +338,7 @@ namespace
 
                     faceSeen[curFace * 3 + curPoint] = true;
 
-                    uint32_t j = indices[curFace * 3 + curPoint];
+                    index_t j = indices[curFace * 3 + curPoint];
                     if (j == index_t(-1))
                         continue;
 
