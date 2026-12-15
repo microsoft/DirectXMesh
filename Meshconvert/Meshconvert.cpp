@@ -259,7 +259,7 @@ namespace
               L"   -flist <filename>, --file-list <filename>\n"
               L"                       use text file with a list of input files (one per line)\n"
               L"\n"
-              L"   -n, --normal-by-angle   -na, --normal-by-area   -ne, --normal-by-equal\n"
+              L"   -n, --normals-by-angle  -na, --normals-by-area  -ne, --normals-by-equal\n"
               L"                                  generate normals weighted by angle/area/equal\n"
               L"   -t, --tangents                 generate tangents\n"
               L"   -tb, --tangent-frame           generate tangents & bi-tangents\n"
