@@ -496,13 +496,13 @@ namespace
 
 //-------------------------------------------------------------------------------------
 _Use_decl_annotations_ void
-DirectX::ComputeVertexCacheMissRate(uint16_t const* indices, size_t nFaces, size_t nVerts, size_t cacheSize, float& acmr, float& atvr)
+DirectX::ComputeVertexCacheMissRate(uint16_t const* indices, size_t nFaces, size_t nVerts, size_t cacheSize, float& acmr, float& atvr) noexcept
 {
     ComputeVertexCacheMissRateImpl<uint16_t>(indices, nFaces, nVerts, cacheSize, acmr, atvr);
 }
 
 _Use_decl_annotations_ void
-DirectX::ComputeVertexCacheMissRate(uint32_t const* indices, size_t nFaces, size_t nVerts, size_t cacheSize, float& acmr, float& atvr)
+DirectX::ComputeVertexCacheMissRate(uint32_t const* indices, size_t nFaces, size_t nVerts, size_t cacheSize, float& acmr, float& atvr) noexcept
 {
     ComputeVertexCacheMissRateImpl<uint32_t>(indices, nFaces, nVerts, cacheSize, acmr, atvr);
 }
