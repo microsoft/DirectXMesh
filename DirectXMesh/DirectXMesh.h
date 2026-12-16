@@ -98,13 +98,13 @@ namespace DirectX
         _In_ size_t                                                                                 nVerts,
         _In_ size_t                                                                                 cacheSize,
         _Out_ float&                                                                                acmr,
-        _Out_ float&                                                                                atvr);
+        _Out_ float&                                                                                atvr) noexcept;
     DIRECTX_MESH_API void __cdecl ComputeVertexCacheMissRate(_In_reads_(nFaces * 3) const uint32_t* indices,
         _In_ size_t                                                                                 nFaces,
         _In_ size_t                                                                                 nVerts,
         _In_ size_t                                                                                 cacheSize,
         _Out_ float&                                                                                acmr,
-        _Out_ float&                                                                                atvr);
+        _Out_ float&                                                                                atvr) noexcept;
     // Compute the average cache miss ratio and average triangle vertex reuse for the post-transform vertex cache
 
     //---------------------------------------------------------------------------------
