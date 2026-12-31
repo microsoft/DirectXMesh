@@ -592,14 +592,24 @@ namespace
             auto& m = meshlets[mi];
             auto& c = cullData[mi];
 
+            if (m.VertCount > MESHLET_MAXIMUM_SIZE || m.PrimCount > MESHLET_MAXIMUM_SIZE)
+            {
+                return E_UNEXPECTED;
+            }
+
+            if (m.VertOffset > nVertIndices || m.VertCount > (nVertIndices - m.VertOffset))
+            {
+                return E_UNEXPECTED;
+            }
+
+            if (m.PrimOffset > nPrimIndices || m.PrimCount > (nPrimIndices - m.PrimOffset))
+            {
+                return E_UNEXPECTED;
+            }
+
             // Cache vertices
             for (size_t i = 0; i < m.VertCount; ++i)
             {
-                if (m.VertOffset + i >= nVertIndices)
-                {
-                    return E_UNEXPECTED;
-                }
-
                 uint32_t const vIndex = uniqueVertexIndices[m.VertOffset + i];
 
                 if (vIndex >= nVerts)
@@ -613,12 +623,12 @@ namespace
             // Generate primitive normals & cache
             for (size_t i = 0; i < m.PrimCount; ++i)
             {
-                if (m.PrimOffset + i >= nPrimIndices)
+                auto primitive = primitiveIndices[m.PrimOffset + i];
+
+                if (primitive.i0 >= m.VertCount || primitive.i1 >= m.VertCount || primitive.i2 >= m.VertCount)
                 {
                     return E_UNEXPECTED;
                 }
-
-                auto primitive = primitiveIndices[m.PrimOffset + i];
 
                 const XMFLOAT3 triangle[3]{
                     vertices[primitive.i0],
@@ -663,11 +673,6 @@ namespace
 
             for (size_t i = 0; i < m.PrimCount; ++i)
             {
-                if (m.PrimOffset + i >= nPrimIndices)
-                {
-                    return E_UNEXPECTED;
-                }
-
                 auto const primitive = primitiveIndices[m.PrimOffset + i];
 
                 const XMVECTOR p0 = XMLoadFloat3(&vertices[primitive.i0]);
